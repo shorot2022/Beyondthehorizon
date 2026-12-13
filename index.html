@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beyond The Horizon</title>
+<meta name="claude:search" content="An essay blog called Beyond The Horizon with a vintage revolutionary-poster look: a red banner header with radiating lines, an aged-paper background and large readable serif text. The home page lists sample essays, each opens on its own reading page, and readers can change the text size and switch between light and dark themes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3EBD8; --ink:#2B211C; --muted:#6B5C50; --line:#D9CCAE; --accent:#A3231A;
+  --band:#A3231A; --onband:#F6EEDC; --gold:#E3BD6A; --fs:1.2rem;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#1F1916; --ink:#EBE0C8; --muted:#B3A48E; --line:#3A302A; --accent:#E8836B; --band:#7E1D16; --onband:#F6EEDC; color-scheme:dark;}
+}
+:root[data-theme="dark"]{--bg:#1F1916; --ink:#EBE0C8; --muted:#B3A48E; --line:#3A302A; --accent:#E8836B; --band:#7E1D16; --onband:#F6EEDC; color-scheme:dark;}
+:root[data-size="lg"]{--fs:1.45rem;}
+:root[data-size="sm"]{--fs:1.05rem;}
+html{scroll-padding-top:env(safe-area-inset-top,0px);}
+*,*::before,*::after{box-sizing:inherit;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Literata",Georgia,"Times New Roman",serif;line-height:1.7;-webkit-text-size-adjust:100%;}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10;}
+a{color:inherit;text-decoration:none;}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px;}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:2px solid var(--accent);}
+.bar{max-width:52rem;margin:0 auto;padding:.7rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-family:"DM Sans",system-ui,sans-serif;font-size:.95rem;}
+.brand{font-family:"Alfa Slab One",Georgia,serif;font-size:1.1rem;color:var(--accent);}
+.bar nav{display:flex;align-items:center;gap:.75rem;}
+.bar nav a{padding:.25rem .3rem;}
+.bar nav a:hover{color:var(--accent);}
+.tool{font:inherit;background:none;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:.2rem .6rem;cursor:pointer;}
+.tool:hover{border-color:var(--accent);color:var(--accent);}
+.hero{background:repeating-conic-gradient(from 0deg at 50% 135%,rgba(255,255,255,.07) 0 5deg,transparent 5deg 10deg),var(--band);color:var(--onband);text-align:center;padding:3.5rem 1.25rem 3.25rem;border-bottom:6px solid var(--gold);}
+.hero h1{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;font-size:clamp(2.4rem,9vw,4.6rem);line-height:1.05;margin:0;text-shadow:2px 2px 0 rgba(0,0,0,.25);}
+.motto{font-style:italic;font-size:clamp(1.1rem,3.4vw,1.45rem);margin:1.4rem auto 0;max-width:30rem;line-height:1.45;}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 2rem;}
+.chip{font-family:"DM Sans",system-ui,sans-serif;font-size:.9rem;border:1px solid var(--line);border-radius:999px;padding:.25rem .85rem;}
+.chip:hover,.chip.on{border-color:var(--accent);color:var(--accent);}
+.chip.on{font-weight:500;}
+a.tl{color:var(--accent);}
+a.tl:hover{text-decoration:underline;}
+main{max-width:52rem;margin:0 auto;padding:2.5rem 1.25rem 4rem;}
+.col{max-width:38rem;}
+h1.t{font-weight:600;letter-spacing:-.01em;line-height:1.15;margin:0;font-size:clamp(2rem,6.5vw,3rem);}
+.list-title{font-family:"DM Sans",system-ui,sans-serif;font-weight:500;font-size:1rem;color:var(--muted);margin:0 0 1rem;}
+.entry{display:block;position:relative;padding:1.4rem 0;border-top:1px solid var(--line);}
+.entry:last-child{border-bottom:1px solid var(--line);}
+.entry time{display:block;font-family:"DM Sans",system-ui,sans-serif;font-size:.85rem;color:var(--muted);margin-bottom:.3rem;}
+.entry h2{font-size:1.5rem;line-height:1.25;margin:0 0 .4rem;font-weight:600;}
+.entry p{margin:0;color:var(--muted);}
+.entry:hover h2{color:var(--accent);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px;}
+.meta{font-family:"DM Sans",system-ui,sans-serif;font-size:.9rem;color:var(--muted);margin:1rem 0 2.5rem;padding-bottom:1rem;border-bottom:3px double var(--line);}
+.essay p{font-size:var(--fs);line-height:1.8;margin:0 0 1.5rem;}
+.essay h2{font-size:1.5rem;line-height:1.25;font-weight:600;margin:2.75rem 0 1rem;}
+.essay h3{font-family:"DM Sans",system-ui,sans-serif;font-size:1.1rem;font-weight:500;color:var(--accent);margin:2rem 0 .75rem;}
+.back{display:inline-block;margin-top:1.5rem;font-family:"DM Sans",system-ui,sans-serif;color:var(--accent);}
+.back:hover{text-decoration:underline;}
+footer{max-width:52rem;margin:0 auto;padding:0 1.25rem 3rem;font-family:"DM Sans",system-ui,sans-serif;font-size:.85rem;color:var(--muted);}
+@media (min-width:800px){
+  .col{margin-left:9rem;}
+  .entry time{position:absolute;left:-9rem;top:1.65rem;margin:0;}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#">Beyond The Horizon</a>
+    <nav>
+      <a href="#about">About</a>
+      <button id="size" class="tool" type="button" aria-label="Change text size">Aa</button>
+      <button id="theme" class="tool" type="button" aria-label="Switch between light and dark theme">Theme</button>
+    </nav>
+  </div>
+</header>
+<div id="hero"></div>
+<main id="view"></main>
+<footer>This is a demo blog. The essays are placeholder text.</footer>
+
+<script>
+var ESSAYS = [
+  {s:"europes-fiery-autumn", c:"international", t:"Europe’s Fiery Autumn — Aimless Hope, or the Prelude to a Conscious Endeavor", d:"2026-11-30", m:11,
+   x:"On the protest movements across Europe this autumn, what is new in them, and what they still lack.",
+   b:["People’s movements across various European countries have intensified in recent times. Furthermore, in Serbia—a Balkan state adjacent to Europe and formerly part of Yugoslavia—the government has already fallen, albeit through the ruling party’s defeat in elections. In Albania, students-youth and the masses have been agitating for a long time. In France, protests continued throughout the entire month of October. Additionally, movements continue, with temporary pauses, in various countries including Italy, Spain, Belgium, Germany, Portugal, Austria, and Greece.",
+      "Revolutionary and left-wing forces across the world are already putting forward various opinions on the situation in Europe. Many of these are packed with information but filled with incorrect summations. Nevertheless, one aspect is that this “hot autumn” in Europe is inspiring hope among the struggling peoples worldwide.",
+      "Yet the question remains: Will these movements and struggles transform into revolution? Or have the objective conditions matured in Europe to ripen a situation for a successful revolution there? First, we would like to begin with some facts; thereafter, we shall try to understand what the prospects for revolution in Europe are in the near future, and what is new for us in these movements.",
+      "## France: The “TEENagers” of France Have Brought the Elders onto the Streets",
+      "This is a remarkable development. The “teenagers” have quickly grasped the true face of the French state directly—a development for which the French bourgeoisie will have to pay the price for decades to come. The first students to rise up were in Mayotte on August 31, then Guyane on September 7.",
+      "After them, Students from Lycée Antoine-de-Saint-Exupéry, a high school in Créteil, a suburb in France, were able to mobilize teachers and migrant youth whose families come from African and Arab nations and youth who come from the colonies of France abroad. They built a barricade around their school out of garbage bins and metal railings from a nearby building site, demanding better school infrastructure, opposing the shortage of staff and teachers and overcrowded classrooms and many other demands. Coordinated through snapchat, their actions quickly spread across the entire country within a short span of time hitting the bigger cities like Paris. By the call for a second round yellow vests, On October 17, these students-youth caused massive upheaval throughout France. They looted major stores. In reality, everything the imperialists have sold them as dreams through social media and various advertisements—more and more clothes, brand-new gadgets, good food—was looted by the French students. They looted Apple showrooms, set fire to major establishments, and composed songs standing in the streets. There are were cases of young and mass people looting food and giving it to the unhoused and homeless community, demonstrating acts of robin hood and, most importantly, class consciousness. All of these are among the positive aspects of this movement.",
+      "However, this aligns with French culture. In reality, up to now, the students and workers of France have drawn upon their historical revolutionary experience, but they have not created anything new. The unified organization and program required to create something new were absent.",
+      "Such is the analysis of French revolutionaries. Consequently, the current movement in France will not transcend its historical limitations. At most, what is going to happen is that the local reformists will be able to capitalize on it in the upcoming elections—although the possibility of the far-right winning votes against Macron cannot be ruled out.",
+      "It is true that the French bourgeoisie has fallen into crisis, by the war in Iran and its deteriorating influence in certain African countries, former colonies like Mali, Burkina Faso, and Niger. However, its internal dynamics have been its primary reason for falling into this crisis. France’s debt-to-GDP ratio is extremely high. And fascism can very much exploit this crisis to triumph there. We are not in favor of becoming overly optimistic—and thereby inviting extreme disillusionment in the near future—before the French working class emerges onto the stage of struggle under the leadership of a revolutionary party.",
+      "Revolutionaries must not forget that crisis alone does not bring about revolution. Rather, the biggest question today is how to build a revolutionary party. For those who engage in all other discussions while leaving this one out, it is not unusual to manufacture new false optimism. For them, making money or getting “likes” by writing sensationalist news is the real job, rather than fundamental revolutionary transformation.",
+      "## Following in the Footsteps of France’s Teenager: The Struggle of Italy’s Youth and Workers",
+      "Inspired by the movement in France, widespread anti-Meloni protests have also been organized in Italy over falling real wages relative to inflation, the high cost of living, funding shortages in education, and the militarization of ports. Just as in France, major shopping malls have been looted there, and demonstrators have attacked various establishments. Workers have played a leading role in this movement—though Italian dockworkers had previously organized strikes in solidarity with the people of Gaza as well. However, a large section of these Italian workers is influenced or “misled” by reformist trade unions. Yet it also demands attention that many in the new generation are free from these trade unions. They may not immediately become conscious revolutionaries, but this recent experience will compel them to think. Although Italy has a glorious tradition of anti-fascist struggle, unfortunately, the revolutionary forces are currently in a rather weak state.",
+      "## Following France’s Path Again: Germany—Austria—Greece—Spain—Portugal—Belgium...",
+      "### Germany",
+      "In October and November, coordinated demonstrations by youth and students took place in various cities, including Berlin and Leipzig, opposing mandatory military training and increased military spending, as well as protesting the rising cost of living.",
+      "### Greece and Austria",
+      "In Greece, protesting the student housing crisis, high costs, and lack of funding for public education, students pitched tents in Syntagma Square in Athens starting October 13, and a nationwide strike was observed.",
+      "In Vienna, on October 22, between 20,000 and 30,000 students and ordinary people marched in protest against plans to cut public budgets for universities and research.",
+      "### Spain",
+      "Massive demonstrations have been organized in Spain against skyrocketing rents, a severe shortage of affordable housing, tenant evictions, and the rising cost of living.",
+      "Prolonged sit-ins demanding housing rights were held in major cities including Madrid, and a general strike was called for November 11. Under the pressure of this movement, Prime Minister Pedro Sánchez, having failed to pass an emergency housing law, announced snap elections for November 29. And now, following the election, the right-wing and far-right have won a majority.",
+      "Just as we said in the case of France, “fascism can very much exploit this crisis.” The recent electoral victory of the right-wing and far-right in Spain supports this very notion—that fascism can come to power through Europe’s crisis.",
+      "In fact, this massive popular movement in Europe could be completely hijacked and bring fierce fascism to the fore, which in turn would further heighten the danger of a Third World War.",
+      "### Portugal",
+      "Demanding the repeal of the new rental law (which curtails tenants’ rights), rent caps, an end to evictions without alternative arrangements, and protesting the rising cost of living, thousands of people have taken to the streets in Lisbon and Porto, pitching tents in city centers to hold sit-ins for housing rights.",
+      "### Belgium",
+      "In October, during student and worker protests in Brussels and Liège against rising education costs, deteriorating school conditions, government austerity policies, and the rising cost of living, police used tear gas and water cannons and arrested 195 people. Additionally, a major general strike and mass demonstration took place in Brussels during the final week of November.",
+      "### Serbia, Formerly Part of Yugoslavia",
+      "In Serbia, a movement emerged in protest against an accident that killed 16 citizens, survived repression for two years. The student-citizen movement in Serbia bears similarities to the anti-Hasina uprising in Bangladesh. Just as all opposition forces against Hasina united in Bangladesh’s anti-Hasina movement, ordinary people in Serbia opposed the long-standing autocratic rule of Serbia’s then-president. However, like in Bangladesh, no fundamental change is possible there beyond a few reforms, because those “honest” students who won the election have no specific program; they have already been absorbed into the ruling class. What is likely to happen now is that divisions will emerge among the students as well, and they too will be forced to become servants of the system—because even during the elections, they did not declare any clear program to overthrow the entire system.",
+      "What, then, is the significance of this movement? In reality, the masses gain experience through struggle. They are betrayed time and again, and time and again they throw themselves into struggle until victory is achieved.",
+      "### Albania",
+      "Protesting the initiative by Jared Kushner—son-in-law of US President Donald Trump—to build a luxury resort on an Albanian island, and opposing the amendment of bourgeois laws that stood in the way of its construction, a movement spread across Albania and is currently dubbed the “Flamingo Revolution.” The scope of the movement has expanded from environmental protection to opposing government corruption and repression. The protesters are demanding the downfall of Edi Rama’s autocratic government, though the government is ignoring this and attempting to suppress the protests. While students are at the forefront of Albania’s current struggle, citizens of other age groups have also joined.",
+      "However, up to now, the Albanian protesters have also been unable to adopt any concrete future revolutionary program.",
+      "## What Emerges Anew in the Fiery Autumn?",
+      "Twenty-first-century youth have entered the arena of Europe’s current struggles, and in some places, despite historical limitations, they are taking the lead. Who are these youth? A large section of them are toiling people, workers, and middle-class youth—those who have long watched one world on social media, only to be confronted with a grim, entirely different reality the moment they look away from their screens. It is they who have taken over the streets.",
+      "Studying their movements—filled with creative actions and courage—with sufficient attention reveals that they are mastering various modern techniques to evade the state, which are quite effective in the initial stage: such as the widespread use of encrypted apps, utilizing mesh networks, and attempting to build their own independent channels of communication. Most importantly, they avoid relying on any single communication system.",
+      "On the other hand, summing up the decentralized methods of their movements reveals a qualitative change. Compared to any previous period, the practice of collective leadership is increasing. In particular, a tactical shift is occurring in how mass organizations are structured. Revolutionaries must take this seriously. For practical reasons, it is no longer possible for any single individual to master all branches of knowledge. Rather, the party structure must be brought into a system that simultaneously develops as a collective leadership and is capable of confronting the state even more effectively.",
+      "The leadership of mass organizations and the party must be regularly rotated after a fixed period. The system of lifelong, one-person-centered leadership must be changed. At the same time, it should be noted that this does not mean practicing bourgeois democracy.",
+      "In these movements, a large section of the masses has stood together in one rank. This has been able to send a temporary tremor to the rulers’ thrones.",
+      "## Revolution in Europe: “Not for Their Wars—Fight for Our Future”",
+      "### We Have Much to Do",
+      "Looking at the events above, we see several common problems.",
+      "One: None of these movements have been able to point the finger at the system as a whole.",
+      "Two: The movements lack a clear direction of action; what exists is anger and demands.",
+      "Three: Even where revolutionary parties exist in some of these countries, they are not strong enough. Therefore, there is no immediate prospect of these movements changing course.",
+      "Four: Even though governments may change in some of these countries, the system itself is not changing.",
+      "Without resolving these questions, there is no prospect of revolution in Europe in the near future. However, if imperialism as a whole unleashes another world war, it is not impossible for a different situation to arise. Yet even then, the absence of revolutionary forces capable of properly utilizing that situation could bring the world face-to-face with destruction.",
+      "Therefore, conscious revolutionaries in Europe must immediately set about the task of building revolutionary parties—a task in which the current movements and their experiences will serve as a tremendous inspiration, just as the French revolutionary organization “Communist Unity” believes.",
+      "European revolutionaries face multifaceted challenges. On one hand, they must wage a fierce ideological struggle against the reformists in their respective countries so that young protesters are not misled by them. Through all-out participation in these people’s movements, they must take in fresh experience and get rid of the stale and rotten. Illusions about European democracy must be abandoned. Europe’s rulers have dropped their mask of democracy even in their own countries; accordingly, revolutionaries too must make tactical shifts.",
+      "They must strive to properly grasp the concrete conditions of the twenty-first century. Sweeping away dogmatist and revisionist tendencies, a revolutionary party of a new type must be built. Only then will the peoples of Europe be able to forge their own future.",
+      "However, merely speaking of building a revolutionary party will not make it materialize out of thin air. A more preliminary task for this is that, under the present conditions, the youth of Europe must embrace the correct revolutionary current of Marxism-Leninism-Maoism, and at the same time, clarify a correct preliminary program and line of revolution through a comprehensive summation and synthesis of Europe’s concrete conditions and history. This, in turn, will simultaneously accelerate party building. Otherwise, the movement will keep going around in the same circle.",
+      "In this regard, it is difficult to say much more from outside Europe. We hope that our European revolutionaries will reflect on these matters and rebuild the revolutionary movement in their respective countries. Already, the French revolutionary organization Communist Unity is carrying out some work of this kind. At the same time, various youth-led organizations are emerging in different countries including Ireland, Switzerland, Germany, and Belgium, many of whom are sincere about undertaking such efforts. Upon their development will depend which path Europe takes: revolution or an even more monstrous fascism; barbarism or liberation!",
+      "Internationally, one of the key responsibilities of Maoist revolutionaries is to properly assist these revolutionary initiatives and exchange the experiences of their respective countries. To put it more clearly, it is possible to provide visible, qualitative assistance to Europe’s revolutionary initiatives if an international organization of Maoists is built. We must accelerate the ongoing process of unity among Maoist parties and organizations worldwide.",
+      "Long live proletarian internationalism!",
+      "Surya,\nOn behalf of,\nYoung Maoist Intellectual Collective of Bangladesh",
+      "First draft — 27-11-2026\nFinal — 30-11-2026"]},
+  {s:"why-disagreement", c:"theory", t:"Why disagreement makes ideas stronger", d:"2026-12-12", m:5,
+   x:"An idea nobody has challenged is an idea nobody has tested.",
+   b:["An idea that nobody has challenged is an idea that nobody has tested. It may be right, but we have no way of knowing.",
+      "Disagreement is how weak points get found. A good objection costs the writer an uncomfortable afternoon and saves the reader from a mistake.",
+      "That is the spirit of this blog: say what you think plainly, and welcome the reply that says you are wrong."]},
+  {s:"reading-opposing-views", c:"politics", t:"How to read an argument you dislike", d:"2026-12-05", m:4,
+   x:"Start by stating the other side well enough that its supporters would agree.",
+   b:["Before answering an argument you dislike, try to restate it so well that its supporters would say, “Yes, that’s what we mean.”",
+      "Then look for the strongest point, not the weakest. If you can answer that one, your own view gets sturdier. If you can’t, you have learned something.",
+      "You are allowed to stay unconvinced. The aim is to disagree with the real argument rather than a cartoon of it."]},
+  {s:"why-this-blog", c:"culture", t:"Beginning: why this blog exists", d:"2026-11-28", m:3,
+   x:"A first post about what to expect and why writing in the open matters.",
+   b:["This blog is a place for essays: long enough to think properly, short enough to finish in one sitting.",
+      "Expect many subjects and more than one point of view. The only rules are to write clearly and to argue in good faith.",
+      "Replace this placeholder with your own first essay, and the blog is open."]},
+  {s:"against-the-grain", c:"history", t:"Reading the past against the grain", d:"2026-11-20", m:4,
+   x:"History is also a question of who got to write it down.",
+   b:["History is not only what happened; it is also who got to write it down. Reading against the grain means asking whose voice is missing from the record.",
+      "This is a placeholder essay. Replace it with your own writing on history."]},
+  {s:"whose-land", c:"indigenous", t:"Whose land, whose story?", d:"2026-11-15", m:4,
+   x:"Every place has older names and older stories than the ones on the map.",
+   b:["Every place has older names and older stories than the ones on the map. Indigenous histories and voices belong at the centre of how we write about land and belonging.",
+      "This is a placeholder essay. Replace it with your own writing on Indigenous peoples and perspectives."]}
+];
+var TOPICS = [{s:"politics",n:"Politics"},{s:"culture",n:"Culture"},{s:"history",n:"History"},{s:"indigenous",n:"Indigenous"},{s:"international",n:"International"},{s:"theory",n:"Theory"}];
+function topicName(c){var t = TOPICS.filter(function(x){return x.s === c;})[0]; return t ? t.n : "";}
+function chips(cur){
+  return '<nav class="chips" aria-label="Topics"><a class="chip' + (cur ? "" : " on") + '" href="#">All</a>' +
+    TOPICS.map(function(t){return '<a class="chip' + (cur && cur.s === t.s ? " on" : "") + '" href="#' + t.s + '">' + t.n + '</a>';}).join("") + "</nav>";
+}
+var ABOUT = ["Beyond The Horizon is a blog for essays, argued openly and read slowly.",
+  "Replace this text with a short note about who you are, what you write about, and what readers can expect."];
+var view = document.getElementById("view"), hero = document.getElementById("hero");
+
+function fmt(d){
+  return new Date(d + "T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+}
+function paras(list){
+  return list.map(function(p){
+    if (p.indexOf("### ") === 0) return "<h3>" + p.slice(4) + "</h3>";
+    if (p.indexOf("## ") === 0) return "<h2>" + p.slice(3) + "</h2>";
+    return "<p>" + p.replace(/\n/g, "<br>") + "</p>";
+  }).join("");
+}
+function render(){
+  var h = location.hash.slice(1), html = "", heroHtml = "", title = "Beyond The Horizon";
+  var e = ESSAYS.filter(function(x){return x.s === h;})[0], tp = TOPICS.filter(function(x){return x.s === h;})[0];
+  if (e){
+    title = e.t + " – Beyond The Horizon";
+    html = '<article class="essay col"><h1 class="t">' + e.t + '</h1><p class="meta">' + fmt(e.d) + ", " + e.m + ' min read, in <a class="tl" href="#' + e.c + '">' + topicName(e.c) + '</a></p>' +
+      paras(e.b) + '<a class="back" href="#">Back to all essays</a></article>';
+  } else if (h === "about"){
+    title = "About – Beyond The Horizon";
+    html = '<article class="essay col"><h1 class="t">About</h1><p class="meta">The blog and its writer</p>' + paras(ABOUT) +
+      '<a class="back" href="#">Back to all essays</a></article>';
+  } else {
+    if (!tp) heroHtml = '<section class="hero"><h1>Beyond The Horizon</h1>' +
+      '<p class="motto">Let a hundred flowers bloom; let a hundred schools of thought contend.</p>' +
+      '</section>';
+    var list = tp ? ESSAYS.filter(function(x){return x.c === tp.s;}) : ESSAYS;
+    if (tp) title = tp.n + " – Beyond The Horizon";
+    html = '<section class="col">' + chips(tp) + '<p class="list-title">' + (tp ? tp.n : "Latest essays") + '</p>' +
+      (list.length ? "" : "<p>No essays here yet.</p>") +
+      list.map(function(x){
+        return '<a class="entry" href="#' + x.s + '"><time datetime="' + x.d + '">' + fmt(x.d) + '</time><h2>' + x.t + '</h2><p>' + x.x + '</p></a>';
+      }).join("") + "</section>";
+  }
+  hero.innerHTML = heroHtml;
+  view.innerHTML = html;
+  document.title = title;
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange", render);
+render();
+
+var root = document.documentElement;
+function isDark(){
+  var t = root.getAttribute("data-theme");
+  if (t) return t === "dark";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches;
+}
+try {
+  var th = localStorage.getItem("theme");
+  if (th === "light" || th === "dark") root.setAttribute("data-theme", th);
+  var sz = localStorage.getItem("size");
+  if (sz === "sm" || sz === "lg") root.setAttribute("data-size", sz);
+} catch (err) {}
+document.getElementById("theme").addEventListener("click", function(){
+  var next = isDark() ? "light" : "dark";
+  root.setAttribute("data-theme", next);
+  try { localStorage.setItem("theme", next); } catch (err) {}
+});
+document.getElementById("size").addEventListener("click", function(){
+  var cur = root.getAttribute("data-size") || "md";
+  var next = cur === "md" ? "lg" : (cur === "lg" ? "sm" : "md");
+  if (next === "md") root.removeAttribute("data-size"); else root.setAttribute("data-size", next);
+  try { localStorage.setItem("size", next); } catch (err) {}
+});
+</script>
+</body>
+</html>
